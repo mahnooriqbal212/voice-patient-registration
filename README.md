@@ -93,6 +93,7 @@ show every registered patient and each call's transcript.
 - **Phone numbers stored as 10 digits.** "+1 (555) 123-4567", "555-123-4567" and "5551234567" are the same number.
 - **Duplicates:** the same phone number on a new call leads the agent to ask whether the caller is that patient
   (family members can share a phone, so the number is not unique).
+- **Dates:** the API accepts `MM/DD/YYYY` and `YYYY-MM-DD`, and always returns `YYYY-MM-DD`.
 - **Webhook security:** every Vapi request must carry a shared secret header; anything else gets 401.
 - **One reply shape:** `{"data": ..., "error": null}` on success, `{"data": null, "error": {"code", "message",
   "details"}}` on failure, including 404, 405, 422 and 500 (500s carry a reference id, never a stack trace).
@@ -103,7 +104,7 @@ Base URL: `https://<api-host>`. Full interactive docs at `/docs`.
 
 | Method | Path | Description | Success |
 |---|---|---|---|
-| GET | `/patients` | List patients; filters `last_name`, `date_of_birth` (YYYY-MM-DD), `phone_number` | 200 |
+| GET | `/patients` | List patients; filters `last_name`, `date_of_birth`, `phone_number` | 200 |
 | GET | `/patients/{patient_id}` | One patient | 200 / 404 |
 | POST | `/patients` | Create a patient (validated) | 201 / 422 |
 | PUT | `/patients/{patient_id}` | Partial update | 200 / 404 / 422 |
@@ -149,6 +150,9 @@ cp .env.example .env          # then fill in your own values
 docker compose up -d --build  # app on http://localhost:8000, Postgres inside Docker
 docker compose exec app pytest -q
 ```
+
+Docker Compose always uses its own local Postgres, whatever `DATABASE_URL` says in `.env`, so local runs and tests
+never touch the hosted database.
 
 To test the voice flow locally, expose port 8000 with a tunnel (for example ngrok) and set the tunnel URL as
 the assistant's server URL in Vapi.
