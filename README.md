@@ -207,4 +207,4 @@ duplicate detection.
 
 ## License
 
-[MIT](LICENSE) © 2026 Mahnoor Iqbal
+[MIT](LICENSE) © 2027 mahnooriqbal212
